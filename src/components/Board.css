@@ -1,0 +1,130 @@
+.board {
+  display: flex;
+  gap: 16px;
+  padding: 24px 28px;
+  overflow-x: auto;
+  min-height: calc(100vh - 64px);
+  align-items: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
+}
+
+.board::-webkit-scrollbar { height: 6px; }
+.board::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 3px; }
+
+.add-column-area {
+  flex-shrink: 0;
+  width: 270px;
+}
+
+.add-column-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.5);
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 650;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  min-height: 56px;
+}
+
+.add-column-btn:hover {
+  border-color: #5b7cfa;
+  color: #5b7cfa;
+  background: #f0f3ff;
+}
+
+.add-column-form {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1.5px solid #e5e7eb;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-col-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1f2937;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.add-col-input:focus {
+  border-color: #5b7cfa;
+  box-shadow: 0 0 0 3px rgba(91,124,250,0.1);
+}
+
+.add-col-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-col-confirm {
+  flex: 1;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #5b7cfa;
+  color: white;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-col-confirm:hover:not(:disabled) { background: #4c6ef5; }
+.add-col-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.add-col-cancel {
+  height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  color: #6b7280;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.add-col-cancel:hover { background: #f3f4f6; }
+
+.filter-notice {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 50;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
